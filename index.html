@@ -1,1 +1,769 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f6">
+  <link rel="icon" href="data:,">
+  <title>Bear &amp; Breakfast — a tiny bear pet game</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #593c50;
+      --muted: #9e7891;
+      --pink: #f27eae;
+      --pink-dark: #d95791;
+      --pale: #fff0f6;
+      --cream: #fffaf0;
+      --line: #f5d9e6;
+      --shadow: 0 16px 40px #bd78931c;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 28px 18px 36px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 9% 12%, #ffe1ed 0 2px, transparent 3px),
+        radial-gradient(ellipse at 90% 22%, #ffe1ed 0 2px, transparent 3px),
+        linear-gradient(145deg, #fff8fb, #fff0f6 55%, #ffeaf3);
+      background-size: 34px 34px, 42px 42px, auto;
+      font-family: ui-rounded, "Trebuchet MS", system-ui, -apple-system, sans-serif;
+    }
+
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid #aa5790; outline-offset: 3px; }
+
+    .page { width: min(100%, 1020px); margin: 0 auto; }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 0 4px 17px;
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; color: var(--pink-dark); }
+    .brand-mark { font-size: 1.35rem; }
+    .save-note { display: flex; align-items: center; gap: 6px; }
+    .save-dot { width: 7px; height: 7px; border-radius: 50%; background: #79c49a; }
+
+    .game {
+      overflow: hidden;
+      border: 1px solid #f4dce7;
+      border-radius: 28px;
+      background: #fffdfd;
+      box-shadow: var(--shadow);
+    }
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 30px 19px;
+    }
+    h1 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.04em; }
+    .subtitle { margin: 5px 0 0; color: var(--muted); font-size: .92rem; }
+    .day-pill {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border: 1px solid #f6dbe8;
+      border-radius: 99px;
+      background: #fff5f9;
+      color: #b65f89;
+      font-size: .8rem;
+      font-weight: 800;
+    }
+
+    .room {
+      position: relative;
+      display: grid;
+      min-height: 344px;
+      place-items: center;
+      overflow: hidden;
+      border-block: 1px solid #f5dce7;
+      background:
+        linear-gradient(90deg, transparent 49.7%, #f5dce7 50%, transparent 50.3%),
+        linear-gradient(#fff5f8 0 72%, #f9dbe7 72% 72.5%, #ffeaf1 72.5%);
+    }
+    .window {
+      position: absolute;
+      top: 31px;
+      left: max(8%, calc(50% - 315px));
+      width: 92px;
+      height: 105px;
+      border: 7px solid #fff;
+      border-radius: 48px 48px 12px 12px;
+      background: linear-gradient(140deg, #bceafa, #e1f8ff);
+      box-shadow: 0 4px 0 #f1cddd;
+    }
+    .window::before, .window::after { position: absolute; content: ""; background: #fff; }
+    .window::before { top: 0; bottom: 0; left: 50%; width: 5px; transform: translateX(-50%); }
+    .window::after { top: 51%; right: 0; left: 0; height: 5px; transform: translateY(-50%); }
+    .sun { position: absolute; top: 24px; right: 15%; color: #ffc96a; font-size: 2rem; }
+    .plant {
+      position: absolute;
+      right: max(9%, calc(50% - 326px));
+      bottom: 20px;
+      font-size: 3rem;
+      filter: drop-shadow(0 3px 0 #f1cddd);
+    }
+    .shelf {
+      position: absolute;
+      top: 65px;
+      right: 16%;
+      width: 98px;
+      height: 7px;
+      border-radius: 9px;
+      background: #e7b5ca;
+    }
+    .shelf::before {
+      position: absolute;
+      content: "🌷　🧸";
+      top: -30px;
+      left: 12px;
+      font-size: 1.35rem;
+    }
+    .rug {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      width: min(58%, 380px);
+      height: 34px;
+      border: 2px solid #f5c5d8;
+      border-radius: 50%;
+      background: #fff4f8;
+      transform: translateX(-50%);
+    }
+    .bear-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      justify-items: center;
+      margin-top: 40px;
+    }
+    .thought {
+      min-height: 32px;
+      margin-bottom: 4px;
+      padding: 6px 13px;
+      border: 1px solid #f1d8e3;
+      border-radius: 15px;
+      background: #fff;
+      color: #a76e8d;
+      font-size: .82rem;
+      font-weight: 700;
+      box-shadow: 0 3px 9px #bd78931c;
+      animation: pop-in .25s ease-out;
+    }
+    .bear {
+      position: relative;
+      width: 178px;
+      height: 185px;
+      animation: bob 3s ease-in-out infinite;
+    }
+    .ear {
+      position: absolute;
+      top: 16px;
+      width: 58px;
+      height: 63px;
+      border: 5px solid #8b5a4f;
+      border-radius: 50%;
+      background: #c98d72;
+    }
+    .ear::after {
+      position: absolute;
+      inset: 10px;
+      content: "";
+      border-radius: 50%;
+      background: #f0b5b4;
+    }
+    .ear.left { left: 13px; transform: rotate(-17deg); }
+    .ear.right { right: 13px; transform: rotate(17deg); }
+    .face {
+      position: absolute;
+      top: 29px;
+      left: 12px;
+      width: 154px;
+      height: 143px;
+      border: 5px solid #8b5a4f;
+      border-radius: 48% 48% 46% 46%;
+      background: #dba384;
+      box-shadow: inset 0 -7px 0 #ce9075;
+    }
+    .eye {
+      position: absolute;
+      top: 57px;
+      width: 9px;
+      height: 13px;
+      border-radius: 50%;
+      background: #573c40;
+    }
+    .eye.left { left: 39px; }
+    .eye.right { right: 39px; }
+    .cheek {
+      position: absolute;
+      top: 76px;
+      width: 23px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ed9ca0;
+      opacity: .8;
+    }
+    .cheek.left { left: 17px; }
+    .cheek.right { right: 17px; }
+    .muzzle {
+      position: absolute;
+      top: 73px;
+      left: 50%;
+      width: 48px;
+      height: 35px;
+      border-radius: 50%;
+      background: #f7d8bd;
+      transform: translateX(-50%);
+    }
+    .nose {
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      width: 11px;
+      height: 8px;
+      border-radius: 50%;
+      background: #69464a;
+      transform: translateX(-50%);
+    }
+    .mouth {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      width: 12px;
+      height: 7px;
+      border-bottom: 2px solid #69464a;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+    .body {
+      position: absolute;
+      z-index: -1;
+      bottom: -3px;
+      left: 39px;
+      width: 100px;
+      height: 67px;
+      border: 4px solid #8b5a4f;
+      border-radius: 48% 48% 35% 35%;
+      background: #dba384;
+    }
+    .belly {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      width: 47px;
+      height: 39px;
+      border-radius: 50%;
+      background: #f2d1b3;
+      transform: translateX(-50%);
+    }
+    .bow {
+      position: absolute;
+      z-index: 3;
+      top: 17px;
+      right: 27px;
+      color: #f06ca1;
+      font-size: 2.4rem;
+      line-height: 1;
+      transform: rotate(15deg);
+      filter: drop-shadow(0 2px 0 #fff);
+    }
+    .outfit {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 7px;
+      left: 0;
+      text-align: center;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 2px 0 #fff);
+      pointer-events: none;
+    }
+    .sleeping .eye { top: 62px; height: 2px; border-radius: 0; }
+    .sleeping .thought { background: #f8f2ff; color: #9076aa; }
+    .sleeping .bear { animation: sleepy 2.5s ease-in-out infinite; }
+    .zzz { position: absolute; top: 6px; right: -14px; color: #9880c5; font-weight: 900; }
+    .pet-name {
+      position: relative;
+      z-index: 2;
+      margin-top: 5px;
+      padding: 4px 13px;
+      border-radius: 99px;
+      background: #fff;
+      color: #a96a8b;
+      font-size: .79rem;
+      font-weight: 900;
+    }
+
+    .lower { padding: 23px 30px 27px; }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+    .stat {
+      padding: 14px;
+      border: 1px solid #f4e3eb;
+      border-radius: 17px;
+      background: #fffafd;
+    }
+    .stat-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: .83rem; font-weight: 800; }
+    .stat-label { display: flex; align-items: center; gap: 7px; }
+    .stat-value { color: var(--muted); font-size: .77rem; }
+    .track { height: 10px; overflow: hidden; border-radius: 99px; background: #f4e8ee; }
+    .fill { height: 100%; border-radius: inherit; transition: width .45s ease; }
+    .fill.energy { background: linear-gradient(90deg, #9bdc9a, #6fc98d); }
+    .fill.hunger { background: linear-gradient(90deg, #ffd178, #ffae67); }
+    .fill.stink { background: linear-gradient(90deg, #afc8e8, #8caee0); }
+    .stat-caption { margin: 7px 0 0; color: #a68b9b; font-size: .72rem; }
+    .section-title { margin: 21px 0 11px; font-size: .92rem; font-weight: 900; }
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .action {
+      display: flex;
+      min-height: 77px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 9px;
+      border: 1px solid #f2dce7;
+      border-radius: 16px;
+      background: #fff7fa;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+    .action:hover:not(:disabled) { transform: translateY(-2px); background: #fff0f6; box-shadow: 0 7px 16px #bd78931c; }
+    .action:disabled { cursor: not-allowed; opacity: .48; }
+    .action-icon { font-size: 1.45rem; line-height: 1; }
+    .action-label { font-size: .78rem; font-weight: 900; }
+    .action-hint { color: var(--muted); font-size: .66rem; }
+    .feed-action { border-color: #efb9d1; background: #ffedf5; }
+    .message {
+      min-height: 22px;
+      margin: 14px 0 0;
+      color: #a06d8a;
+      text-align: center;
+      font-size: .79rem;
+      font-weight: 700;
+    }
+    .footer-note { margin: 13px 0 0; color: #b69eac; text-align: center; font-size: .69rem; }
+
+    .modal {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: #50364888;
+      backdrop-filter: blur(5px);
+    }
+    .modal[hidden] { display: none; }
+    .quiz-card {
+      width: min(100%, 430px);
+      padding: 27px;
+      border: 1px solid #f4dce7;
+      border-radius: 24px;
+      background: #fffdfd;
+      box-shadow: 0 25px 80px #39233240;
+      animation: pop-in .2s ease-out;
+    }
+    .quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .quiz-tag { color: #d05b91; font-size: .75rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .close {
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #fff0f6;
+      color: #9c6480;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .quiz-card h2 { margin: 15px 0 7px; font-size: 1.35rem; }
+    .quiz-question { margin: 0 0 17px; color: #806477; line-height: 1.5; }
+    .answers { display: grid; gap: 9px; }
+    .answer {
+      padding: 12px 14px;
+      border: 1px solid #f1dce6;
+      border-radius: 13px;
+      background: #fff9fc;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background .15s, border-color .15s, transform .15s;
+    }
+    .answer:hover:not(:disabled) { transform: translateX(2px); border-color: #e9a9c5; background: #fff1f7; }
+    .answer:disabled { cursor: default; }
+    .answer.correct { border-color: #9dcfa8; background: #effaf0; }
+    .answer.incorrect { border-color: #edb1b1; background: #fff0f0; }
+    .quiz-feedback { min-height: 24px; margin: 12px 0 0; color: #a06d8a; font-size: .84rem; font-weight: 800; }
+    .quiz-progress { height: 6px; margin-top: 15px; overflow: hidden; border-radius: 10px; background: #f5e7ee; }
+    .quiz-progress span { display: block; height: 100%; border-radius: inherit; background: #f27eae; transition: width .25s; }
+    .quiz-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; color: #ae8fa0; font-size: .72rem; }
+
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes sleepy { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(2px); } }
+    @keyframes pop-in { from { opacity: 0; transform: scale(.97) translateY(5px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    @media (max-width: 650px) {
+      body { padding: 14px 10px 24px; }
+      .heading { padding: 20px 19px 16px; }
+      .lower { padding: 18px 15px 21px; }
+      .room { min-height: 310px; }
+      .window { left: 7%; transform: scale(.78); transform-origin: top left; }
+      .plant { right: 6%; font-size: 2.4rem; }
+      .shelf { right: 10%; transform: scale(.8); transform-origin: top right; }
+      .status-grid { gap: 7px; }
+      .stat { padding: 10px 8px; }
+      .stat-head { flex-wrap: wrap; gap: 4px; font-size: .73rem; }
+      .stat-caption { font-size: .65rem; }
+      .actions { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 390px) {
+      .topline { font-size: .73rem; }
+      .day-pill { padding: 7px 9px; font-size: .71rem; }
+      .status-grid { grid-template-columns: 1fr; }
+      .stat { padding: 11px 13px; }
+      .stat-head { flex-wrap: nowrap; font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♡</span> LITTLE ROOM CLUB</div>
+      <div class="save-note"><span class="save-dot" aria-hidden="true"></span> your game saves here</div>
+    </div>
+    <section class="game" aria-label="Bear pet game">
+      <header class="heading">
+        <div>
+          <h1>Bear &amp; Breakfast <span aria-hidden="true">🧸</span></h1>
+          <p class="subtitle">A cozy little room for your very own bear.</p>
+        </div>
+        <div class="day-pill" id="dayPill">☀️ Day 1 together</div>
+      </header>
+
+      <section class="room" aria-label="Bear's cozy room">
+        <div class="window" aria-hidden="true"></div>
+        <div class="sun" aria-hidden="true">✦</div>
+        <div class="shelf" aria-hidden="true"></div>
+        <div class="plant" aria-hidden="true">🪴</div>
+        <div class="rug" aria-hidden="true"></div>
+        <div class="bear-wrap" id="bearWrap">
+          <div class="thought" id="thought" aria-live="polite">Hi friend! ♡</div>
+          <div class="bear" id="bear" role="img" aria-label="A cute brown bear wearing a pink bow">
+            <span class="ear left"></span><span class="ear right"></span>
+            <div class="face">
+              <span class="eye left"></span><span class="eye right"></span>
+              <span class="cheek left"></span><span class="cheek right"></span>
+              <div class="muzzle"><span class="nose"></span><span class="mouth"></span></div>
+              <div class="body"><span class="belly"></span></div>
+            </div>
+            <span class="bow" id="bow" aria-hidden="true">🎀</span>
+            <span class="outfit" id="outfit" aria-hidden="true"></span>
+            <span class="zzz" id="zzz" aria-hidden="true"></span>
+          </div>
+          <div class="pet-name">Mochi ♡</div>
+        </div>
+      </section>
+
+      <section class="lower" aria-label="Care for Mochi">
+        <div class="status-grid">
+          <div class="stat">
+            <div class="stat-head"><span class="stat-label">⚡ Energy</span><span class="stat-value" id="energyText">72 / 100</span></div>
+            <div class="track" role="progressbar" aria-label="Energy" aria-valuemin="0" aria-valuemax="100" id="energyBar"><div class="fill energy" id="energyFill"></div></div>
+            <p class="stat-caption" id="energyCaption">A little sleepy</p>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span class="stat-label">🍓 Hunger</span><span class="stat-value" id="hungerText">58 / 100</span></div>
+            <div class="track" role="progressbar" aria-label="Hunger" aria-valuemin="0" aria-valuemax="100" id="hungerBar"><div class="fill hunger" id="hungerFill"></div></div>
+            <p class="stat-caption" id="hungerCaption">Could use a snack</p>
+          </div>
+          <div class="stat">
+            <div class="stat-head"><span class="stat-label">🫧 Stink</span><span class="stat-value" id="stinkText">24 / 100</span></div>
+            <div class="track" role="progressbar" aria-label="Stink" aria-valuemin="0" aria-valuemax="100" id="stinkBar"><div class="fill stink" id="stinkFill"></div></div>
+            <p class="stat-caption" id="stinkCaption">Smells like a daisy</p>
+          </div>
+        </div>
+
+        <h2 class="section-title">What should we do?</h2>
+        <div class="actions">
+          <button class="action feed-action" id="feedButton" type="button">
+            <span class="action-icon" aria-hidden="true">🍓</span><span class="action-label">Feed Mochi</span><span class="action-hint">quiz first!</span>
+          </button>
+          <button class="action" id="napButton" type="button">
+            <span class="action-icon" aria-hidden="true">🌙</span><span class="action-label">Take a nap</span><span class="action-hint">get energy</span>
+          </button>
+          <button class="action" id="bathButton" type="button">
+            <span class="action-icon" aria-hidden="true">🛁</span><span class="action-label">Bubble bath</span><span class="action-hint">get all clean</span>
+          </button>
+          <button class="action" id="dressButton" type="button">
+            <span class="action-icon" aria-hidden="true">👗</span><span class="action-label">Dress up</span><span class="action-hint">pick a look</span>
+          </button>
+        </div>
+        <p class="message" id="message" aria-live="polite">Mochi is happy you're here. What a lovely day! ✨</p>
+        <p class="footer-note">Feed Mochi by answering 3 super-easy internet safety questions. No trick questions! ♡</p>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle" hidden>
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span class="quiz-tag">Mochi's snack quiz 🍓</span>
+        <button class="close" id="closeQuiz" type="button" aria-label="Close quiz">×</button>
+      </div>
+      <h2 id="quizTitle">A tiny safety check!</h2>
+      <p class="quiz-question" id="quizQuestion"></p>
+      <div class="answers" id="answers"></div>
+      <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+      <div class="quiz-progress"><span id="quizProgress"></span></div>
+      <div class="quiz-actions"><span id="quizCount">Question 1 of 3</span><span>You've got this! ♡</span></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "bear-and-breakfast-v1";
+      const outfits = [
+        { emoji: "", name: "pink bow" },
+        { emoji: "🧣", name: "a cozy scarf" },
+        { emoji: "👑", name: "a tiny crown" },
+        { emoji: "🌼", name: "a flower" },
+        { emoji: "🕶️", name: "cool shades" }
+      ];
+      const questions = [
+        {
+          question: "Someone you don't know messages asking for your password. What should you do?",
+          answers: ["Send it so they can help", "Keep it private and tell a trusted grown-up", "Post it in a group chat"],
+          correct: 1,
+          explanation: "That's right! Keep passwords private, and ask someone you trust for help."
+        },
+        {
+          question: "Which password is the safest to use?",
+          answers: ["123456", "password", "A long, unique passphrase just for you"],
+          correct: 2,
+          explanation: "Great choice! A long, unique password is much harder to guess."
+        },
+        {
+          question: "A surprise link says you won a free prize. What is a safe next step?",
+          answers: ["Click it right away", "Check with a trusted adult before opening it", "Send it to all your friends"],
+          correct: 1,
+          explanation: "You got it! Check unexpected links with someone you trust before opening."
+        },
+        {
+          question: "Should you share your home address with a stranger in a game?",
+          answers: ["No, keep personal details private", "Yes, if they seem nice", "Only if they ask twice"],
+          correct: 0,
+          explanation: "Exactly! Keep personal details private when you're online."
+        },
+        {
+          question: "A website asks for your password in a pop-up you weren't expecting. What now?",
+          answers: ["Type it in quickly", "Close it and ask a trusted grown-up", "Try your friend's password"],
+          correct: 1,
+          explanation: "Smart thinking! Unexpected password requests are a good reason to pause and ask for help."
+        }
+      ];
+      const defaults = { energy: 72, hunger: 58, stink: 24, outfit: 0, day: 1 };
+      let state = loadState();
+      let quizOrder = [];
+      let quizIndex = 0;
+      let answered = false;
+      let lastFocus = null;
+      let answerTimer = null;
+
+      const $ = (id) => document.getElementById(id);
+      const clamp = (n) => Math.max(0, Math.min(100, n));
+
+      function loadState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (!saved || typeof saved !== "object") return { ...defaults };
+          return {
+            energy: clamp(Number.isFinite(saved.energy) ? saved.energy : defaults.energy),
+            hunger: clamp(Number.isFinite(saved.hunger) ? saved.hunger : defaults.hunger),
+            stink: clamp(Number.isFinite(saved.stink) ? saved.stink : defaults.stink),
+            outfit: Number.isInteger(saved.outfit) ? ((saved.outfit % outfits.length) + outfits.length) % outfits.length : defaults.outfit,
+            day: Math.max(1, Number.isInteger(saved.day) ? saved.day : defaults.day)
+          };
+        } catch {
+          return { ...defaults };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          setMessage("I couldn't save this game in your browser, but we can still play! ♡");
+        }
+      }
+
+      function render() {
+        for (const key of ["energy", "hunger", "stink"]) {
+          const value = state[key];
+          $(key + "Text").textContent = `${value} / 100`;
+          $(key + "Fill").style.width = `${value}%`;
+          $(key + "Bar").setAttribute("aria-valuenow", String(value));
+        }
+        $("energyCaption").textContent = state.energy < 30 ? "Very sleepy" : state.energy < 65 ? "A little sleepy" : "Bright-eyed and bouncy";
+        $("hungerCaption").textContent = state.hunger > 70 ? "Rumbly tummy!" : state.hunger > 35 ? "Could use a snack" : "Nice and full";
+        $("stinkCaption").textContent = state.stink > 70 ? "Whew, a bit stinky!" : state.stink > 35 ? "Could use a freshen-up" : "Smells like a daisy";
+        $("dayPill").textContent = `☀️ Day ${state.day} together`;
+        $("outfit").textContent = outfits[state.outfit].emoji;
+        $("bow").style.display = state.outfit === 0 ? "" : "none";
+        $("bear").setAttribute("aria-label", `A cute brown bear wearing ${outfits[state.outfit].name}`);
+        $("napButton").disabled = state.energy >= 100;
+        $("feedButton").disabled = state.hunger <= 0;
+        $("bathButton").disabled = state.stink <= 0;
+      }
+
+      function setMessage(text) {
+        $("message").textContent = text;
+      }
+
+      function setThought(text) {
+        $("thought").textContent = text;
+      }
+
+      function startQuiz() {
+        if (state.hunger <= 0) return;
+        const order = questions.map((_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        quizOrder = order.slice(0, 3);
+        quizIndex = 0;
+        lastFocus = document.activeElement;
+        $("quizModal").hidden = false;
+        document.body.style.overflow = "hidden";
+        showQuestion();
+        $("closeQuiz").focus();
+      }
+
+      function showQuestion() {
+        answered = false;
+        const q = questions[quizOrder[quizIndex]];
+        $("quizQuestion").textContent = q.question;
+        $("quizFeedback").textContent = "";
+        $("quizCount").textContent = `Question ${quizIndex + 1} of ${quizOrder.length}`;
+        $("quizProgress").style.width = `${(quizIndex / quizOrder.length) * 100}%`;
+        const answers = $("answers");
+        answers.replaceChildren();
+        q.answers.forEach((answer, index) => {
+          const button = document.createElement("button");
+          button.className = "answer";
+          button.type = "button";
+          button.textContent = answer;
+          button.addEventListener("click", () => selectAnswer(index, button));
+          answers.append(button);
+        });
+      }
+
+      function selectAnswer(index, button) {
+        if (answered) return;
+        const q = questions[quizOrder[quizIndex]];
+        if (index !== q.correct) {
+          button.classList.add("incorrect");
+          $("quizFeedback").textContent = "Not quite — give it another try! ♡";
+          return;
+        }
+        answered = true;
+        button.classList.add("correct");
+        $("quizFeedback").textContent = q.explanation;
+        [...$("answers").children].forEach((answer) => { answer.disabled = true; });
+        answerTimer = window.setTimeout(() => {
+          answerTimer = null;
+          quizIndex++;
+          if (quizIndex < quizOrder.length) {
+            showQuestion();
+          } else {
+            closeQuiz();
+            state.hunger = clamp(state.hunger - 48);
+            state.energy = clamp(state.energy + 7);
+            state.stink = clamp(state.stink + 6);
+            setThought("Yum! Thank you! 🍓");
+            setMessage("Mochi enjoyed a berry snack! You're an internet safety star. 🍓");
+            render();
+            saveState();
+          }
+        }, 850);
+      }
+
+      function closeQuiz() {
+        if (answerTimer !== null) {
+          window.clearTimeout(answerTimer);
+          answerTimer = null;
+        }
+        $("quizModal").hidden = true;
+        document.body.style.overflow = "";
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      $("feedButton").addEventListener("click", startQuiz);
+      $("closeQuiz").addEventListener("click", closeQuiz);
+      $("quizModal").addEventListener("click", (event) => {
+        if (event.target === $("quizModal")) closeQuiz();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !$("quizModal").hidden) closeQuiz();
+      });
+
+      $("napButton").addEventListener("click", () => {
+        if (state.energy >= 100) return;
+        state.energy = clamp(state.energy + 35);
+        state.hunger = clamp(state.hunger + 5);
+        state.stink = clamp(state.stink + 3);
+        state.day++;
+        $("bearWrap").classList.add("sleeping");
+        $("zzz").textContent = "z z";
+        setThought("Sweet dreams, Mochi... zzz");
+        setMessage("Mochi had a cozy nap and woke up feeling refreshed. 🌙");
+        render();
+        saveState();
+        window.setTimeout(() => {
+          $("bearWrap").classList.remove("sleeping");
+          $("zzz").textContent = "";
+        }, 1800);
+      });
+
+      $("bathButton").addEventListener("click", () => {
+        if (state.stink <= 0) return;
+        state.stink = clamp(state.stink - 45);
+        state.energy = clamp(state.energy - 4);
+        setThought("Bubbles! So sparkly! 🫧");
+        setMessage("A warm bubble bath made Mochi smell lovely and fresh. 🛁");
+        render();
+        saveState();
+      });
+
+      $("dressButton").addEventListener("click", () => {
+        state.outfit = (state.outfit + 1) % outfits.length;
+        setThought(`Do you like ${outfits[state.outfit].name}? ♡`);
+        setMessage(`Mochi looks adorable in ${outfits[state.outfit].name}! ✨`);
+        render();
+        saveState();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
