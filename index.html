@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -476,6 +475,45 @@
     .soap:nth-child(3) { background: #f7d486; box-shadow: 0 3px 0 #d9b560; }
     .bath-progress, .step-copy { color: #6d6273; font-size: .8rem; }
     .kitchen-activity { background: linear-gradient(145deg, #fff4e6, #ffe9d0 65%, #f8dabc); }
+    .board-activity { background: linear-gradient(145deg, #fff8df, #ffefc8 65%, #ffe1c1); }
+    .board-layout { min-height: 0; overflow: auto; padding: 14px; border: 1px solid #f1d8a8; border-radius: 20px; background: #fffaf0; }
+    .board-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+    .board-game {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      min-height: 82px;
+      padding: 9px 5px;
+      border: 1px solid #f0dfc2;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: center;
+      transition: transform .15s, background .15s;
+    }
+    .board-game:hover { transform: translateY(-2px); background: #fff3e5; }
+    .board-game span:first-child { font-size: 1.45rem; }
+    .board-game span:last-child { font-size: .7rem; font-weight: 900; }
+    .board-mascot { display: flex; align-items: center; gap: 10px; color: #806477; font-size: .8rem; font-weight: 800; }
+    .board-mascot span { display: inline-block; font-size: 2.2rem; animation: board-sit 2.2s ease-in-out infinite; }
+    .board-play { display: grid; align-content: center; justify-items: center; min-height: 210px; padding: 16px; text-align: center; }
+    .board-prompt { margin: 8px 0 16px; color: #806477; font-weight: 800; }
+    .board-answers { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; }
+    .board-answer {
+      min-width: 90px;
+      padding: 11px 14px;
+      border: 1px solid #f0dfc2;
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .board-answer:hover { border-color: #e6a8c4; background: #fff1f7; }
+    .board-feedback { min-height: 24px; margin: 12px 0 0; color: #a06d8a; font-size: .84rem; font-weight: 800; }
+    .board-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    @keyframes board-sit { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(3deg); } }
     .kitchen-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .7fr); gap: 12px; min-height: 0; }
     .kitchen-card {
       min-width: 0;
@@ -622,6 +660,7 @@
       .room.in-activity { min-height: 570px; }
       .kitchen-layout { grid-template-columns: 1fr; overflow: auto; }
       .kitchen-card { max-height: 210px; }
+      .board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 390px) {
       .topline { font-size: .73rem; }
@@ -708,6 +747,9 @@
           <button class="action" id="dressButton" type="button">
             <span class="action-icon" aria-hidden="true">👗</span><span class="action-label">Dress up</span><span class="action-hint">pick a look</span>
           </button>
+          <button class="action" id="boardButton" type="button">
+            <span class="action-icon" aria-hidden="true">🎲</span><span class="action-label">Board</span><span class="action-hint">20 tiny games</span>
+          </button>
         </div>
         <div class="toy-tray" id="toyTray" aria-label="Mochi's toy basket">
           <strong>🧸 Toy basket</strong>
@@ -779,6 +821,28 @@
           explanation: "Smart thinking! Unexpected password requests are a good reason to pause and ask for help."
         }
       ];
+      const boardGames = [
+        { name: "Berry Basket", emoji: "🍓", prompt: "Pick the berry Mochi loves most!", options: ["🍓 Strawberry", "🥕 Carrot", "🥒 Cucumber"], answer: 0 },
+        { name: "Color Match", emoji: "🎨", prompt: "Which button is pink like Mochi's bow?", options: ["💙 Blue", "💗 Pink", "💚 Green"], answer: 1 },
+        { name: "Shape Stack", emoji: "🔺", prompt: "Find the triangle for the top of the tower!", options: ["⚪ Circle", "🟦 Square", "🔺 Triangle"], answer: 2 },
+        { name: "Number Nibbles", emoji: "🔢", prompt: "Mochi has 2 cookies and gets 3 more. How many?", options: ["4", "5", "6"], answer: 1 },
+        { name: "Memory Tray", emoji: "🧠", prompt: "Mochi remembers a strawberry, a star, and a duck. Which was on her tray?", options: ["🦆 Duck", "🍋 Lemon", "🎈 Balloon"], answer: 0 },
+        { name: "Odd One Out", emoji: "🧸", prompt: "Which one doesn't belong in the toy basket?", options: ["🧸 Teddy", "🪀 Yo-yo", "🥦 Broccoli"], answer: 2 },
+        { name: "Animal Friends", emoji: "🐾", prompt: "Who says “quack” at the pond?", options: ["🐱 Cat", "🦆 Duck", "🐑 Sheep"], answer: 1 },
+        { name: "Cozy Counting", emoji: "🧦", prompt: "Count the socks: 🧦 🧦 🧦 🧦. How many?", options: ["2", "3", "4"], answer: 2 },
+        { name: "Pattern Parade", emoji: "🌈", prompt: "What comes next? 🌸 🌼 🌸 🌼 ...", options: ["🌸", "🌼", "🌷"], answer: 0 },
+        { name: "Moon Match", emoji: "🌙", prompt: "Which one belongs in the night sky?", options: ["☀️ Sun", "🌙 Moon", "🌻 Flower"], answer: 1 },
+        { name: "Snack Sort", emoji: "🍪", prompt: "Choose a crunchy snack for tea time!", options: ["🍪 Cookie", "🧼 Soap", "🧦 Sock"], answer: 0 },
+        { name: "Garden Helper", emoji: "🌱", prompt: "What helps a little seed grow?", options: ["💧 Water", "🧊 Ice cream", "🪨 Pebbles only"], answer: 0 },
+        { name: "Toy Tune", emoji: "🎵", prompt: "Which toy can make a jingly sound?", options: ["🪇 Rattle", "🛏️ Pillow", "📚 Book"], answer: 0 },
+        { name: "Weather Watch", emoji: "🌦️", prompt: "Mochi wants to stay dry in the rain. What should she bring?", options: ["☂️ Umbrella", "🕶️ Sunglasses", "🪭 Fan"], answer: 0 },
+        { name: "Letter Picnic", emoji: "🔤", prompt: "Which word starts with the letter B?", options: ["🍓 Berry", "🌙 Moon", "🐱 Cat"], answer: 0 },
+        { name: "Puddle Jump", emoji: "💦", prompt: "Pick the safest way across a puddle!", options: ["👢 Wear rain boots", "🧦 Wear socks", "📖 Read a book"], answer: 0 },
+        { name: "Star Catch", emoji: "⭐", prompt: "Which shape twinkles in the sky?", options: ["⬜ Square", "⭐ Star", "🔵 Circle"], answer: 1 },
+        { name: "Tidy-Up Time", emoji: "🧺", prompt: "Where should Mochi put her toys?", options: ["🧺 Toy basket", "🛁 Bathtub", "🪴 Plant pot"], answer: 0 },
+        { name: "Kindness Cards", emoji: "💌", prompt: "Mochi's friend feels sad. What is a kind thing to do?", options: ["🫂 Ask if they want a hug", "🙈 Ignore them", "😝 Tease them"], answer: 0 },
+        { name: "Mochi's Riddle", emoji: "❓", prompt: "I have four legs and a soft seat. Mochi naps on me. What am I?", options: ["🪑 Chair", "🍉 Watermelon", "🚲 Bicycle"], answer: 0 }
+      ];
       const recipes = [
         {
           name: "Veggie ramen", emoji: "🍜", ingredients: ["noodles", "broth", "carrot", "bok choy"],
@@ -810,6 +874,9 @@
       let selectedToy = null;
       let suppressSoapClickUntil = 0;
       let toyCount = 0;
+      let boardSelection = null;
+      let boardFeedback = "";
+      let boardWon = false;
 
       const $ = (id) => document.getElementById(id);
       const clamp = (n) => Math.max(0, Math.min(100, n));
@@ -847,6 +914,11 @@
           bathDrag = null;
           bathShower = { x: $("room").clientWidth * 0.78, y: 10 };
           renderBath();
+        } else if (kind === "board") {
+          boardSelection = null;
+          boardFeedback = "";
+          boardWon = false;
+          renderBoard();
         } else {
           kitchen = { selected: null, step: 0, picked: new Set(), stoveOn: false };
           renderKitchen();
@@ -878,7 +950,12 @@
         $("activity").hidden = true;
         $("activity").replaceChildren();
         $("room").classList.remove("in-activity");
-        setMessage(kind === "bath" ? "Mochi can finish her bath whenever you're ready. ♡" : "The recipe book will be here when you're ready to cook. ♡");
+        const messages = {
+          bath: "Mochi can finish her bath whenever you're ready. ♡",
+          kitchen: "The recipe book will be here when you're ready to cook. ♡",
+          board: "Mochi will be ready for another game whenever you are. ♡"
+        };
+        setMessage(messages[kind]);
       }
 
       function scrubMochi() {
@@ -949,6 +1026,7 @@
             <button class="step-button" type="button" data-action="next-step" ${!canAdvance || kitchen.step >= selected.steps.length - 1 ? "disabled" : ""}>Next step →</button>
             ${isReady ? `<button class="primary-button" type="button" data-action="feed-bear">Done cooking — feed to bear</button>` : ""}`;
         }
+
         activity.innerHTML = `
           <div class="activity-head">
             <div><h2>🍳 Mochi's little kitchen</h2><p>Pick a recipe, gather ingredients, and follow each step together.</p></div>
@@ -971,6 +1049,48 @@
             </div>
           </div>
           <div class="activity-controls"><span class="step-copy">Gather ingredients and ask a grown-up to help with the hot stove.</span></div>`;
+      }
+
+      function renderBoard() {
+        const activity = $("activity");
+        activity.className = "activity board-activity";
+        const mascot = `<div class="board-mascot"><span aria-hidden="true">🧸</span><span>Mochi is sitting and cheering you on!</span></div>`;
+        if (boardSelection === null) {
+          activity.innerHTML = `
+            <div class="activity-head">
+              <div><h2>🎲 Mochi's game board</h2><p>Choose one of 20 tiny games to play together.</p></div>
+              <button class="mini-button" type="button" data-action="leave-board">← Main room</button>
+            </div>
+            <div class="board-layout">
+              ${mascot}
+              <div class="board-grid" style="margin-top:12px">${boardGames.map((game, index) => `
+                <button class="board-game" type="button" data-board-game="${index}" aria-label="Play ${game.name}">
+                  <span aria-hidden="true">${game.emoji}</span><span>${game.name}</span>
+                </button>`).join("")}
+              </div>
+            </div>
+            <div class="activity-controls"><span class="step-copy">Pick a game and Mochi will play along! ♡</span></div>`;
+          return;
+        }
+        const game = boardGames[boardSelection];
+        activity.innerHTML = `
+          <div class="activity-head">
+            <div><h2>${game.emoji} ${game.name}</h2><p>One little challenge, just for fun!</p></div>
+            <button class="mini-button" type="button" data-action="board-menu">← All games</button>
+          </div>
+          <div class="board-layout board-play">
+            ${mascot}
+            <p class="board-prompt">${game.prompt}</p>
+            <div class="board-answers">${game.options.map((option, index) => `
+              <button class="board-answer" type="button" data-board-answer="${index}" ${boardWon ? "disabled" : ""}>${option}</button>
+            `).join("")}</div>
+            <p class="board-feedback" aria-live="polite">${boardFeedback}</p>
+            ${boardWon ? `<div class="board-controls">
+              <button class="primary-button" type="button" data-action="play-again">Play again</button>
+              <button class="mini-button" type="button" data-action="board-menu">Choose another</button>
+            </div>` : ""}
+          </div>
+          <div class="activity-controls"><span class="step-copy">Mochi is watching your move! ♡</span></div>`;
       }
 
       function render() {
@@ -1081,7 +1201,37 @@
       $("activity").addEventListener("click", (event) => {
         const button = event.target.closest("button");
         if (!button) return;
-        if (button.dataset.action === "toggle-water") {
+        if (button.dataset.action === "leave-board") {
+          cancelActivity("board");
+        } else if (button.dataset.action === "board-menu") {
+          boardSelection = null;
+          boardFeedback = "";
+          boardWon = false;
+          renderBoard();
+          $("activity").querySelector("[data-board-game]").focus();
+        } else if (button.dataset.action === "play-again") {
+          boardFeedback = "";
+          boardWon = false;
+          renderBoard();
+          $("activity").querySelector("[data-board-answer]").focus();
+        } else if (button.dataset.boardGame !== undefined) {
+          boardSelection = Number(button.dataset.boardGame);
+          boardFeedback = "";
+          boardWon = false;
+          renderBoard();
+          $("activity").querySelector("[data-board-answer]").focus();
+        } else if (button.dataset.boardAnswer !== undefined) {
+          const game = boardGames[boardSelection];
+          const answerIndex = Number(button.dataset.boardAnswer);
+          if (answerIndex === game.answer) {
+            boardFeedback = "You got it! Mochi is so proud! ✨";
+            boardWon = true;
+          } else {
+            boardFeedback = "Not quite! Give it another try. ♡";
+          }
+          renderBoard();
+          $("activity").querySelector(boardWon ? '[data-action="play-again"]' : `[data-board-answer="${answerIndex}"]`).focus();
+        } else if (button.dataset.action === "toggle-water") {
           waterOn = !waterOn;
           renderBath();
         } else if (button.dataset.action === "cancel-bath") {
@@ -1278,6 +1428,10 @@
         setMessage(`Mochi looks adorable in ${outfits[state.outfit].name}! ✨`);
         render();
         saveState();
+      });
+      $("boardButton").addEventListener("click", () => {
+        setMessage("Mochi is ready to play! Pick a game from her board. 🎲");
+        enterActivity("board");
       });
 
       render();
