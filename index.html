@@ -359,6 +359,193 @@
       font-weight: 700;
     }
     .footer-note { margin: 13px 0 0; color: #b69eac; text-align: center; font-size: .69rem; }
+    .toy-tray {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+      padding: 11px 13px;
+      border: 1px solid #f4e3eb;
+      border-radius: 15px;
+      background: #fffafd;
+    }
+    .toy-tray strong { margin-right: 3px; font-size: .78rem; }
+    .toy-spawn {
+      padding: 6px 10px;
+      border: 1px solid #f2dce7;
+      border-radius: 99px;
+      background: #fff7fa;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .toy-spawn:hover, .room-toy:hover { background: #ffedf5; }
+    .toy-help { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .7rem; }
+    .room.in-activity { min-height: 490px; }
+    .room.in-activity > :not(.activity) { visibility: hidden; }
+    .activity {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12px;
+      padding: 18px;
+      background: linear-gradient(145deg, #effaff, #dff3fa 65%, #d2eaf5);
+    }
+    .activity[hidden] { display: none; }
+    .activity-head, .activity-controls, .kitchen-tools, .recipe-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .activity-head h2, .recipe-head h3 { margin: 0; font-size: 1rem; }
+    .activity-head p { margin: 3px 0 0; color: #6b8190; font-size: .75rem; }
+    .mini-button, .primary-button, .step-button {
+      padding: 8px 12px;
+      border: 1px solid #d6c5dc;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary-button { border-color: #e6a8c4; background: #ffedf5; }
+    .mini-button:hover, .primary-button:hover:not(:disabled), .step-button:hover:not(:disabled) { transform: translateY(-1px); }
+    .mini-button:disabled, .primary-button:disabled, .step-button:disabled { cursor: not-allowed; opacity: .48; }
+    .bath-scene {
+      position: relative;
+      display: grid;
+      min-height: 265px;
+      place-items: center;
+      overflow: hidden;
+      border: 8px solid #fff;
+      border-radius: 24px;
+      background: linear-gradient(#e8faff 0 55%, #cbeaf2 55% 57%, #fff 57% 100%);
+      box-shadow: inset 0 -12px #f4e6ed;
+    }
+    .bath-window {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      width: 75px;
+      height: 65px;
+      border: 5px solid white;
+      border-radius: 16px;
+      background: #bdeafa;
+    }
+    .bath-shower {
+      position: absolute;
+      top: 8px;
+      right: 12%;
+      z-index: 2;
+      padding: 7px 10px;
+      border: 2px solid #9bb9c5;
+      border-radius: 15px 15px 5px 5px;
+      background: #eaf5f8;
+      cursor: grab;
+      touch-action: none;
+    }
+    .bath-shower:active { cursor: grabbing; }
+    .water-stream {
+      position: absolute;
+      top: 52px;
+      right: calc(12% + 17px);
+      width: 34px;
+      height: 105px;
+      opacity: 0;
+      background: repeating-linear-gradient(175deg, transparent 0 10px, #78c9e8 11px 13px, transparent 14px 21px);
+      pointer-events: none;
+    }
+    .water-on .water-stream { opacity: .9; animation: water-fall .6s linear infinite; }
+    .bath-bear { position: relative; z-index: 1; margin-top: 50px; font-size: 5rem; filter: drop-shadow(0 6px 0 #b8dce8); }
+    .bath-name { position: absolute; z-index: 2; top: 58%; padding: 4px 10px; border-radius: 99px; background: #fff; color: #a76e8d; font-size: .75rem; font-weight: 900; }
+    .bath-soaps { position: absolute; right: 14px; bottom: 10px; left: 14px; display: flex; justify-content: center; gap: 10px; }
+    .soap {
+      padding: 7px 11px;
+      border: 2px solid #fff;
+      border-radius: 11px;
+      background: #f7a9cd;
+      box-shadow: 0 3px 0 #df8eb3;
+      cursor: grab;
+      touch-action: none;
+    }
+    .soap:nth-child(2) { background: #a4d9d4; box-shadow: 0 3px 0 #7dbab5; }
+    .soap:nth-child(3) { background: #f7d486; box-shadow: 0 3px 0 #d9b560; }
+    .bath-progress, .step-copy { color: #6d6273; font-size: .8rem; }
+    .kitchen-activity { background: linear-gradient(145deg, #fff4e6, #ffe9d0 65%, #f8dabc); }
+    .kitchen-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .7fr); gap: 12px; min-height: 0; }
+    .kitchen-card {
+      min-width: 0;
+      padding: 13px;
+      border: 1px solid #f0d7c3;
+      border-radius: 18px;
+      background: #fffaf5;
+      overflow: auto;
+    }
+    .kitchen-card h3 { margin: 0 0 9px; font-size: .9rem; }
+    .recipe-list { display: grid; gap: 8px; }
+    .recipe-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px;
+      border: 1px solid #f0dfd1;
+      border-radius: 12px;
+      background: #fff;
+      font-size: .8rem;
+    }
+    .recipe-option.selected { border-color: #e9a1bd; background: #fff2f7; }
+    .ingredient-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ingredient {
+      padding: 6px 8px;
+      border: 1px solid #e8d7c8;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .73rem;
+    }
+    .ingredient.used { border-color: #92c4a0; background: #effaf0; text-decoration: line-through; }
+    .kitchen-stove {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+      padding: 9px;
+      border: 1px solid #e8d7c8;
+      border-radius: 12px;
+      background: #fff;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .stove-on { color: #d35f43; }
+    .recipe-steps { margin: 10px 0; padding-left: 20px; color: #6d6273; font-size: .79rem; line-height: 1.5; }
+    .recipe-steps li { margin: 5px 0; }
+    .recipe-steps .current { color: #b34675; font-weight: 900; }
+    .step-copy { min-height: 34px; margin: 7px 0; }
+    .room-toy {
+      position: absolute;
+      z-index: 2;
+      padding: 4px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: #fff8df;
+      box-shadow: 0 2px 6px #593c5025;
+      font-size: 1.55rem;
+      cursor: grab;
+      touch-action: none;
+    }
+    .room-toy:active { cursor: grabbing; }
+    .room-toy.selected { outline: 3px solid #f27eae; }
+    .room .bear-wrap.movable { position: absolute; z-index: 3; margin: 0; cursor: grab; touch-action: none; }
+    .room .bear-wrap.movable:active { cursor: grabbing; }
+    .room.dragging { cursor: grabbing; }
+    @keyframes water-fall { to { background-position-y: 21px; } }
 
     .modal {
       position: fixed;
@@ -431,6 +618,10 @@
       .stat-head { flex-wrap: wrap; gap: 4px; font-size: .73rem; }
       .stat-caption { font-size: .65rem; }
       .actions { grid-template-columns: repeat(2, 1fr); }
+      .activity { padding: 12px; }
+      .room.in-activity { min-height: 570px; }
+      .kitchen-layout { grid-template-columns: 1fr; overflow: auto; }
+      .kitchen-card { max-height: 210px; }
     }
     @media (max-width: 390px) {
       .topline { font-size: .73rem; }
@@ -459,7 +650,7 @@
         <div class="day-pill" id="dayPill">☀️ Day 1 together</div>
       </header>
 
-      <section class="room" aria-label="Bear's cozy room">
+      <section class="room" id="room" aria-label="Bear's cozy room">
         <div class="window" aria-hidden="true"></div>
         <div class="sun" aria-hidden="true">✦</div>
         <div class="shelf" aria-hidden="true"></div>
@@ -481,6 +672,7 @@
           </div>
           <div class="pet-name">Mochi ♡</div>
         </div>
+        <div class="activity" id="activity" tabindex="-1" hidden></div>
       </section>
 
       <section class="lower" aria-label="Care for Mochi">
@@ -517,8 +709,15 @@
             <span class="action-icon" aria-hidden="true">👗</span><span class="action-label">Dress up</span><span class="action-hint">pick a look</span>
           </button>
         </div>
+        <div class="toy-tray" id="toyTray" aria-label="Mochi's toy basket">
+          <strong>🧸 Toy basket</strong>
+          <button class="toy-spawn" type="button" data-toy="🧶">🧶 Yarn</button>
+          <button class="toy-spawn" type="button" data-toy="🦆">🦆 Duck</button>
+          <button class="toy-spawn" type="button" data-toy="🪇">🪇 Rattle</button>
+          <p class="toy-help">Add a toy, then drag Mochi around or drag a toy to her (or tap a toy, then Mochi).</p>
+        </div>
         <p class="message" id="message" aria-live="polite">Mochi is happy you're here. What a lovely day! ✨</p>
-        <p class="footer-note">Feed Mochi by answering 3 super-easy internet safety questions. No trick questions! ♡</p>
+        <p class="footer-note">Answer 3 super-easy internet safety questions, then cook Mochi a cozy Asian meal. ♡</p>
       </section>
     </section>
   </main>
@@ -580,6 +779,21 @@
           explanation: "Smart thinking! Unexpected password requests are a good reason to pause and ask for help."
         }
       ];
+      const recipes = [
+        {
+          name: "Veggie ramen", emoji: "🍜", ingredients: ["noodles", "broth", "carrot", "bok choy"],
+          steps: ["Gather noodles, broth, carrot, and bok choy from the fridge and cabinet.", "Wash and chop the vegetables, then add everything to the pot.", "Ask a grown-up to help: simmer until the noodles are soft, then serve!"]
+        },
+        {
+          name: "Onigiri rice balls", emoji: "🍙", ingredients: ["rice", "nori", "cucumber"],
+          steps: ["Gather rice, nori, and cucumber from the fridge and cabinet.", "Rinse the rice and slice the cucumber into small pieces.", "Ask a grown-up to help: cook the rice, shape it into little triangles, and wrap with nori."]
+        },
+        {
+          name: "Veggie dumplings", emoji: "🥟", ingredients: ["dumpling wrappers", "cabbage", "carrot", "tofu"],
+          steps: ["Gather dumpling wrappers, cabbage, carrot, and tofu from the fridge and cabinet.", "Mash the tofu, chop the vegetables, and spoon a little filling onto each wrapper.", "Ask a grown-up to help: steam the dumplings on the stove until hot, then let them cool."]
+        }
+      ];
+      const kitchenIngredients = ["noodles", "broth", "carrot", "bok choy", "rice", "nori", "cucumber", "dumpling wrappers", "cabbage", "tofu"];
       const defaults = { energy: 72, hunger: 58, stink: 24, outfit: 0, day: 1 };
       let state = loadState();
       let quizOrder = [];
@@ -587,6 +801,15 @@
       let answered = false;
       let lastFocus = null;
       let answerTimer = null;
+      let bathScrubs = 0;
+      let waterOn = false;
+      let bathDrag = null;
+      let bathShower = { x: 0, y: 7 };
+      let kitchen = { selected: null, step: 0, picked: new Set(), stoveOn: false };
+      let roomDrag = null;
+      let selectedToy = null;
+      let suppressSoapClickUntil = 0;
+      let toyCount = 0;
 
       const $ = (id) => document.getElementById(id);
       const clamp = (n) => Math.max(0, Math.min(100, n));
@@ -613,6 +836,141 @@
         } catch {
           setMessage("I couldn't save this game in your browser, but we can still play! ♡");
         }
+      }
+
+      function enterActivity(kind) {
+        $("room").classList.add("in-activity");
+        $("activity").hidden = false;
+        if (kind === "bath") {
+          bathScrubs = 0;
+          waterOn = false;
+          bathDrag = null;
+          bathShower = { x: $("room").clientWidth * 0.78, y: 10 };
+          renderBath();
+        } else {
+          kitchen = { selected: null, step: 0, picked: new Set(), stoveOn: false };
+          renderKitchen();
+        }
+        $("activity").focus();
+      }
+
+      function leaveActivity(kind) {
+        $("activity").hidden = true;
+        $("activity").replaceChildren();
+        $("room").classList.remove("in-activity");
+        if (kind === "bath") {
+          state.stink = clamp(state.stink - 55);
+          state.energy = clamp(state.energy - 4);
+          setThought("All clean and cozy! 🫧");
+          setMessage("Mochi had a lovely bath. Welcome back to the main room! 🛁");
+        } else {
+          state.hunger = clamp(state.hunger - 55);
+          state.energy = clamp(state.energy + 7);
+          state.stink = clamp(state.stink + 5);
+          setThought("That was so yummy! 🍜");
+          setMessage("Mochi loved the meal! Back to the main room to play. ♡");
+        }
+        render();
+        saveState();
+      }
+
+      function cancelActivity(kind) {
+        $("activity").hidden = true;
+        $("activity").replaceChildren();
+        $("room").classList.remove("in-activity");
+        setMessage(kind === "bath" ? "Mochi can finish her bath whenever you're ready. ♡" : "The recipe book will be here when you're ready to cook. ♡");
+      }
+
+      function scrubMochi() {
+        if (!waterOn) {
+          setMessage("Turn the shower on first, then use a soap on Mochi. 🚿");
+          return;
+        }
+        bathScrubs = Math.min(3, bathScrubs + 1);
+        $("bathProgress").textContent = `Bath bubbles: ${bathScrubs} / 3 — ${bathScrubs === 3 ? "Mochi is squeaky clean!" : "keep scrubbing!"}`;
+        $("bathDone").disabled = bathScrubs < 3;
+        $("bathBear").textContent = bathScrubs === 3 ? "🧸🫧" : "🧸";
+      }
+
+      function renderBath() {
+        const activity = $("activity");
+        activity.className = "activity";
+        activity.innerHTML = `
+          <div class="activity-head">
+            <div><h2>🛁 Mochi's bubble bath</h2><p>Drag a soap onto Mochi while the water is running. Move the showerhead wherever you like!</p></div>
+            <button class="mini-button" type="button" data-action="cancel-bath">← Main room</button>
+          </div>
+          <div class="bath-scene${waterOn ? " water-on" : ""}" id="bathScene">
+            <div class="bath-window" aria-hidden="true"></div>
+            <button class="bath-shower" type="button" aria-label="Movable showerhead" data-drag="shower" style="left:${bathShower.x}px;top:${bathShower.y}px;right:auto">🚿</button>
+            <div class="water-stream" style="left:${bathShower.x + 14}px;right:auto;top:${bathShower.y + 43}px" aria-hidden="true"></div>
+            <div class="bath-bear" id="bathBear" aria-label="Mochi in the bathtub">🧸</div>
+            <div class="bath-name">Mochi ♡</div>
+            <div class="bath-soaps">
+              <button class="soap" type="button" data-drag="soap" aria-label="Move strawberry soap">🍓 soap</button>
+              <button class="soap" type="button" data-drag="soap" aria-label="Move mint soap">🌿 soap</button>
+              <button class="soap" type="button" data-drag="soap" aria-label="Move honey soap">🍯 soap</button>
+            </div>
+          </div>
+          <div class="activity-controls">
+            <span class="bath-progress" id="bathProgress" aria-live="polite">Bath bubbles: 0 / 3</span>
+            <div>
+              <button class="mini-button" type="button" data-action="toggle-water">${waterOn ? "Turn water off" : "Turn water on"}</button>
+              <button class="primary-button" id="bathDone" type="button" data-action="leave-bath" ${bathScrubs < 3 ? "disabled" : ""}>Done — back to my room</button>
+            </div>
+          </div>`;
+      }
+
+      function renderKitchen() {
+        const activity = $("activity");
+        activity.className = "activity kitchen-activity";
+        const selected = kitchen.selected === null ? null : recipes[kitchen.selected];
+        const recipeButtons = recipes.map((recipe, index) => `
+          <div class="recipe-option${kitchen.selected === index ? " selected" : ""}">
+            <span>${recipe.emoji} ${recipe.name}</span>
+            <button class="primary-button" type="button" data-recipe="${index}">Make</button>
+          </div>`).join("");
+        const ingredientButtons = selected ? kitchenIngredients.map((ingredient) => `
+          <button class="ingredient${kitchen.picked.has(ingredient) ? " used" : ""}" type="button" data-ingredient="${ingredient}" aria-pressed="${kitchen.picked.has(ingredient)}">
+            ${kitchen.picked.has(ingredient) ? "✓ " : ""}${ingredient}
+          </button>`).join("") : `<span class="step-copy">Choose a recipe to see what you need.</span>`;
+        let recipePanel = `<p class="step-copy">Pick a recipe and gather its ingredients from the fridge and cabinet.</p>`;
+        if (selected) {
+          const currentStep = selected.steps[kitchen.step];
+          const gathered = selected.ingredients.every((ingredient) => kitchen.picked.has(ingredient));
+          const canAdvance = gathered && (kitchen.step !== 1 || kitchen.stoveOn);
+          const isReady = kitchen.step === selected.steps.length - 1 && canAdvance && kitchen.stoveOn;
+          recipePanel = `
+            <div class="recipe-head"><h3>${selected.emoji} ${selected.name}</h3><span>Step ${kitchen.step + 1} of ${selected.steps.length}</span></div>
+            <ol class="recipe-steps">${selected.steps.map((step, index) => `<li class="${index === kitchen.step ? "current" : ""}">${step}</li>`).join("")}</ol>
+            <p class="step-copy" aria-live="polite">${currentStep}</p>
+            ${!gathered ? `<p class="step-copy">Collect every listed ingredient to continue.</p>` : ""}
+            ${kitchen.step === 1 && !kitchen.stoveOn ? `<p class="step-copy">Turn on the stove before moving to the cooking step.</p>` : ""}
+            <button class="step-button" type="button" data-action="next-step" ${!canAdvance || kitchen.step >= selected.steps.length - 1 ? "disabled" : ""}>Next step →</button>
+            ${isReady ? `<button class="primary-button" type="button" data-action="feed-bear">Done cooking — feed to bear</button>` : ""}`;
+        }
+        activity.innerHTML = `
+          <div class="activity-head">
+            <div><h2>🍳 Mochi's little kitchen</h2><p>Pick a recipe, gather ingredients, and follow each step together.</p></div>
+            <button class="mini-button" type="button" data-action="leave-kitchen">← Main room</button>
+          </div>
+          <div class="kitchen-layout">
+            <section class="kitchen-card" aria-label="Recipe book">
+              <h3>📖 Recipe book</h3><div class="recipe-list">${recipeButtons}</div>
+              <div class="kitchen-tools">
+                <span class="kitchen-stove${kitchen.stoveOn ? " stove-on" : ""}">🔥 Stove: ${kitchen.stoveOn ? "On" : "Off"}
+                  <button class="mini-button" type="button" data-action="toggle-stove">${kitchen.stoveOn ? "Turn off" : "Turn on"}</button>
+                </span>
+              </div>
+            </section>
+            <div class="kitchen-card">
+              <section aria-label="Fridge and cabinet ingredients">
+                <h3>🧊 Fridge &amp; 🗄️ cabinet</h3><div class="ingredient-list">${ingredientButtons}</div>
+              </section>
+              <section class="kitchen-card" style="margin-top:10px;padding:10px" aria-label="Cooking steps">${recipePanel}</section>
+            </div>
+          </div>
+          <div class="activity-controls"><span class="step-copy">Gather ingredients and ask a grown-up to help with the hot stove.</span></div>`;
       }
 
       function render() {
@@ -696,13 +1054,8 @@
             showQuestion();
           } else {
             closeQuiz();
-            state.hunger = clamp(state.hunger - 48);
-            state.energy = clamp(state.energy + 7);
-            state.stink = clamp(state.stink + 6);
-            setThought("Yum! Thank you! 🍓");
-            setMessage("Mochi enjoyed a berry snack! You're an internet safety star. 🍓");
-            render();
-            saveState();
+            setMessage("Quiz complete! Pick a recipe and cook Mochi something yummy. 🍓");
+            enterActivity("kitchen");
           }
         }, 850);
       }
@@ -725,6 +1078,101 @@
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !$("quizModal").hidden) closeQuiz();
       });
+      $("activity").addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button.dataset.action === "toggle-water") {
+          waterOn = !waterOn;
+          renderBath();
+        } else if (button.dataset.action === "cancel-bath") {
+          cancelActivity("bath");
+        } else if (button.dataset.action === "leave-bath") {
+          if (bathScrubs === 3) leaveActivity("bath");
+          else setMessage("Give Mochi three soap scrubs with the water on before pressing Done. 🫧");
+        } else if (button.dataset.action === "leave-kitchen") {
+          cancelActivity("kitchen");
+        } else if (button.dataset.action === "toggle-stove") {
+          kitchen.stoveOn = !kitchen.stoveOn;
+          renderKitchen();
+        } else if (button.dataset.action === "next-step") {
+          const recipe = recipes[kitchen.selected];
+          const gathered = recipe.ingredients.every((ingredient) => kitchen.picked.has(ingredient));
+          if (gathered && (kitchen.step !== 1 || kitchen.stoveOn)) {
+            kitchen.step = Math.min(recipe.steps.length - 1, kitchen.step + 1);
+            renderKitchen();
+          }
+        } else if (button.dataset.action === "feed-bear") {
+          const recipe = recipes[kitchen.selected];
+          const gathered = recipe.ingredients.every((ingredient) => kitchen.picked.has(ingredient));
+          if (gathered && kitchen.stoveOn && kitchen.step === recipe.steps.length - 1) leaveActivity("kitchen");
+        } else if (button.dataset.recipe !== undefined) {
+          kitchen.selected = Number(button.dataset.recipe);
+          kitchen.step = 0;
+          kitchen.picked = new Set();
+          kitchen.stoveOn = false;
+          renderKitchen();
+        } else if (button.dataset.ingredient) {
+          const ingredient = button.dataset.ingredient;
+          if (kitchen.picked.has(ingredient)) kitchen.picked.delete(ingredient);
+          else kitchen.picked.add(ingredient);
+          renderKitchen();
+        } else if (button.dataset.drag === "soap" && Date.now() >= suppressSoapClickUntil) {
+          scrubMochi();
+        }
+      });
+
+      $("activity").addEventListener("pointerdown", (event) => {
+        const item = event.target.closest("[data-drag]");
+        if (!item) return;
+        bathDrag = { type: item.dataset.drag, item, startX: event.clientX, startY: event.clientY, moved: false };
+        $("activity").setPointerCapture(event.pointerId);
+      });
+      $("activity").addEventListener("pointermove", (event) => {
+        if (!bathDrag) return;
+        const scene = $("bathScene");
+        if (!scene) return;
+        const bounds = scene.getBoundingClientRect();
+        const x = Math.max(0, Math.min(bounds.width - bathDrag.item.offsetWidth, event.clientX - bounds.left - bathDrag.item.offsetWidth / 2));
+        const y = Math.max(0, Math.min(bounds.height - bathDrag.item.offsetHeight, event.clientY - bounds.top - bathDrag.item.offsetHeight / 2));
+        if (Math.abs(event.clientX - bathDrag.startX) + Math.abs(event.clientY - bathDrag.startY) > 5) bathDrag.moved = true;
+        if (!bathDrag.moved) return;
+        if (bathDrag.type === "soap" && !bathDrag.reparented) {
+          scene.append(bathDrag.item);
+          bathDrag.reparented = true;
+        }
+        bathDrag.item.style.position = "absolute";
+        bathDrag.item.style.left = `${x}px`;
+        bathDrag.item.style.top = `${y}px`;
+        bathDrag.item.style.right = "auto";
+        bathDrag.item.style.bottom = "auto";
+        if (bathDrag.type === "shower") {
+          bathShower = { x, y };
+          const stream = scene.querySelector(".water-stream");
+          stream.style.left = `${x + 14}px`;
+          stream.style.right = "auto";
+          stream.style.top = `${y + 43}px`;
+        } else if (waterOn && !bathDrag.scrubbed) {
+          const bear = $("bathBear").getBoundingClientRect();
+          const soap = bathDrag.item.getBoundingClientRect();
+          if (soap.right > bear.left && soap.left < bear.right && soap.bottom > bear.top && soap.top < bear.bottom) {
+            scrubMochi();
+            bathDrag.scrubbed = true;
+          }
+        }
+      });
+      $("activity").addEventListener("pointerup", (event) => {
+        if (!bathDrag) return;
+        const drag = bathDrag;
+        bathDrag = null;
+        if (drag.type === "soap" && drag.moved) {
+          if (!drag.scrubbed) {
+            const bear = $("bathBear").getBoundingClientRect();
+            const soap = drag.item.getBoundingClientRect();
+            if (soap.right > bear.left && soap.left < bear.right && soap.bottom > bear.top && soap.top < bear.bottom) scrubMochi();
+          }
+          suppressSoapClickUntil = Date.now() + 400;
+        }
+      });
 
       $("napButton").addEventListener("click", () => {
         if (state.energy >= 100) return;
@@ -746,12 +1194,82 @@
 
       $("bathButton").addEventListener("click", () => {
         if (state.stink <= 0) return;
-        state.stink = clamp(state.stink - 45);
-        state.energy = clamp(state.energy - 4);
-        setThought("Bubbles! So sparkly! 🫧");
-        setMessage("A warm bubble bath made Mochi smell lovely and fresh. 🛁");
-        render();
-        saveState();
+        setMessage("Let's get the water running and wash Mochi with soap! 🛁");
+        enterActivity("bath");
+      });
+
+      $("toyTray").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-toy]");
+        if (!button) return;
+        const toy = document.createElement("button");
+        toy.type = "button";
+        toy.className = "room-toy";
+        toy.textContent = button.dataset.toy;
+        toy.setAttribute("aria-label", `${button.textContent.trim()} toy; drag it to Mochi`);
+        toy.style.left = `${58 + (toyCount % 4) * 9}%`;
+        toy.style.top = `${76 - (toyCount % 2) * 12}%`;
+        $("room").append(toy);
+        toyCount++;
+        setThought("A new toy! Let's play! ♡");
+        setMessage("Drag the toy onto Mochi, or tap the toy and then tap Mochi.");
+      });
+
+      function giveToy(toy) {
+        if (!toy || !toy.isConnected) return;
+        toy.remove();
+        selectedToy = null;
+        setThought("I love my new toy! ♡");
+        setMessage("Mochi is happily playing with her toy! 🧸");
+      }
+
+      function moveRoomItem(item, event) {
+        const bounds = $("room").getBoundingClientRect();
+        const x = Math.max(20, Math.min(bounds.width - 20, event.clientX - bounds.left));
+        const y = Math.max(20, Math.min(bounds.height - 20, event.clientY - bounds.top));
+        if (item.id === "bearWrap") {
+          item.classList.add("movable");
+          item.style.left = `${x}px`;
+          item.style.top = `${y}px`;
+          item.style.transform = "translate(-50%, -50%)";
+        } else {
+          item.style.left = `${x}px`;
+          item.style.top = `${y}px`;
+          item.style.transform = "translate(-50%, -50%)";
+        }
+      }
+
+      $("room").addEventListener("pointerdown", (event) => {
+        const toy = event.target.closest(".room-toy");
+        const bear = event.target.closest("#bearWrap");
+        if (!toy && !bear) return;
+        roomDrag = { item: toy || $("bearWrap"), moved: false, startX: event.clientX, startY: event.clientY };
+        $("room").setPointerCapture(event.pointerId);
+      });
+      $("room").addEventListener("pointermove", (event) => {
+        if (!roomDrag) return;
+        if (Math.abs(event.clientX - roomDrag.startX) + Math.abs(event.clientY - roomDrag.startY) > 5) roomDrag.moved = true;
+        if (roomDrag.moved) moveRoomItem(roomDrag.item, event);
+      });
+      $("room").addEventListener("pointerup", (event) => {
+        if (!roomDrag) return;
+        const drag = roomDrag;
+        roomDrag = null;
+        if (drag.item.classList.contains("room-toy") && drag.moved) {
+          const bear = $("bearWrap").getBoundingClientRect();
+          const toy = drag.item.getBoundingClientRect();
+          if (toy.right > bear.left && toy.left < bear.right && toy.bottom > bear.top && toy.top < bear.bottom) giveToy(drag.item);
+        }
+      });
+      $("room").addEventListener("click", (event) => {
+        const toy = event.target.closest(".room-toy");
+        if (toy) {
+          if (selectedToy && selectedToy !== toy) selectedToy.classList.remove("selected");
+          selectedToy = toy;
+          toy.classList.add("selected");
+          setThought("Bring it over here! ♡");
+          return;
+        }
+        if (event.target.closest("#bearWrap") && selectedToy) giveToy(selectedToy);
       });
 
       $("dressButton").addEventListener("click", () => {
